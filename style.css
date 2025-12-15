@@ -1,0 +1,181 @@
+:root {
+    --bg-light: #f0f4f8;
+    --bg-dark: #1e1e2f;
+    --text-light: #333;
+    --text-dark: #f0f0f0;
+    --primary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --primary-dark: linear-gradient(135deg, #0056b3, #003366);
+    --success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+    padding:0;
+    background: var(--bg-light);
+    color: var(--text-light);
+    transition: 0.3s;
+}
+
+body.dark {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+    display:flex;
+    background-color: #007bff;
+    padding:10px;
+    color:white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar button {
+    background:none;
+    border:none;
+    color:white;
+    padding:10px 25px;
+    margin: 0px 5px;
+    cursor:pointer;
+    font-size:16px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.navbar button.active, .navbar button:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.navbar .theme-toggle {
+    margin-left:auto;
+    font-size:18px;
+}
+
+/* Container principal */
+.container {
+    max-width: 700px;
+    margin:30px auto;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    padding:30px;
+    transition:0.3s;
+}
+
+body.dark .container {
+    background:#2c2c3c;
+}
+
+/* Sections */
+.section {
+    display:none;
+    text-align: center;       /* Centre tous les éléments */
+    padding-top: 25px;        /* Plus d’air en haut */
+    padding-bottom: 30px;     /* Plus d’air en bas */
+}
+
+.section.active {
+    display:block;
+}
+
+/* Titres */
+h2 {
+    color:inherit;
+    margin-bottom:30px;       /* Plus d’espacement sous le titre */
+    text-align:center;
+}
+
+/* Inputs et boutons */
+input, button {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    padding:12px;
+    margin:12px auto;
+    font-size:16px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    transition:0.3s;
+    display: block;
+}
+
+body.dark input, body.dark button {
+    border-color:#555;
+    background:#444;
+    color:#f0f0f0;
+}
+
+button {
+    background: var(--primary);
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Résultats */
+.result {
+    margin-top:20px;           /* Plus d’espace au-dessus */
+    background:#f7f9fc;
+    padding:18px;
+    border-radius:15px;
+    font-family: monospace;
+    word-wrap: break-word;
+    transition:0.3s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+body.dark .result {
+    background:#3a3a4a;
+}
+
+/* Visualisation des sous-réseaux */
+.subnet-visual {
+    display:flex;
+    flex-wrap:wrap;
+    margin-top:25px;           /* Plus d’espace au-dessus */
+    justify-content:center;
+}
+
+.subnet-block {
+    flex:1 1 22%;
+    margin:5px;
+    padding:12px;
+    background: var(--primary);
+    color:#fff;
+    border-radius:12px;
+    text-align:center;
+    font-size:13px;
+    transition:0.3s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.subnet-block:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+body.dark .subnet-block {
+    background: var(--primary-dark);
+}
+
+/* Export CSV button */
+.export-btn {
+    margin-top:25px;           /* Plus d’espace au-dessus */
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+    background: var(--success);
+}
+
+.export-btn:hover {
+    background: linear-gradient(135deg, #2bc97b, #1bc5a0);
+    transform: translateY(-2px);
+}

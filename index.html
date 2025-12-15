@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Réseau Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <button class="tab-btn active" data-tab="subnet">Sous-Réseaux</button>
+    <button class="tab-btn" data-tab="ping">Ping</button>
+    <button class="tab-btn" data-tab="scanner">Scanner Ports</button>
+    <button class="theme-toggle">🌙</button>
+</div>
+
+<div class="container">
+
+    <!-- Calculateur de Sous-Réseaux -->
+    <div class="section active" id="subnet">
+        <h2>Calculateur de Sous-Réseaux</h2>
+        <input type="text" id="ip" placeholder="Adresse IP (ex: 192.168.1.0)">
+        <input type="number" id="cidr" placeholder="CIDR (ex: 24)" min="0" max="32">
+        <button id="calculate">Calculer</button>
+        <div class="result" id="subnetResult"></div>
+        <div class="subnet-visual" id="subnetVisual"></div>
+        <button class="export-btn" id="exportSubnet">Exporter CSV</button>
+    </div>
+
+    <!-- Ping -->
+    <div class="section" id="ping">
+        <h2>Ping Simulé</h2>
+        <input type="text" id="pingTarget" placeholder="Entrer URL ou IP (ex: google.com)">
+        <button id="pingBtn">Ping</button>
+        <div class="result" id="pingResult"></div>
+        <button class="export-btn" id="exportPing">Exporter CSV</button>
+    </div>
+
+    <!-- Scanner de Ports -->
+    <div class="section" id="scanner">
+        <h2>Scanner de Ports Simple</h2>
+        <input type="text" id="scanTarget" placeholder="Entrer URL ou IP (ex: google.com)">
+        <button id="scanBtn">Scanner</button>
+        <div class="result" id="scanResult"></div>
+        <button class="export-btn" id="exportScan">Exporter CSV</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
